@@ -67,7 +67,7 @@ Good — feature slices, each one usable
 
 **Defer Verify only when a phase has no local surface:** `**Verify:** deferred — <why>`, and the demo must cover it. Never defer work you have not thought through. Two deferrals in a row means the slices are wrong.
 
-**Size each phase to one build session:** write, verify, and review fixes in one context. That is a limit, not a target: merge phases that fit one session unless the user needs to check something real between them; one phase is fine. Never split just to hit a count. Keep guards and hardening in the phase that adds the behaviour. Each phase builds on what already runs. Cut the slices, then ask the user how many phases they want, with your count first and what each option merges or splits. For a plan in an issue, recommend one phase; if the slices need more, recommend a plan file, and keep the issue if the user prefers it.
+**Size each phase to one build session:** write, verify, and review fixes in one context. That is a limit, not a target: merge phases that fit one session unless the user needs to check something real between them; one phase is fine. Never split just to hit a count. Keep guards and hardening in the phase that adds the behaviour. Each phase builds on what already runs. Cut the slices, then ask the user how many phases they want, with your count first and what each option merges or splits. Ask it before stage 3, never in the same call as a stage 3 question. For a plan in an issue, recommend one phase; if the slices need more, recommend a plan file, and keep the issue if the user prefers it.
 
 **Give every phase a Blocked by line:** phases that must merge first, or `none`. A phase is blocked when it needs their code, shares their files, or the user chose sequential. This graph, not plan order, decides what runs in parallel. If two phases do not block each other, ask whether to run them as `2a`/`2b`.
 
@@ -77,13 +77,17 @@ Good — feature slices, each one usable
 
 ## Stage 3 — Review and trim
 
-**Review the draft for critical flaws.** Reread the whole plan against the code, as a reviewer who did not write it. A flaw is critical if the built plan would break The Why, The Guardrail, or Done means: data lost or duplicated, a gap during a rolling deploy or a write that fails halfway, existing behaviour broken by a change the plan makes, decisions that contradict each other, or a Verify line that passes without the work. Skip nitpicks. Fix flaws in `agent` picks yourself. If a fix changes a user's decision, ask first. Tell the user each flaw found and how the plan now handles it.
+**Start only when the whole draft is saved and the phase count is answered.** Then read the saved plan back, from the file or the issue body, and reopen the code it changes. Do this even when the harness says the file is already in context. Checks made while drafting do not count: the writer sees what it meant, not what it wrote.
+
+**Review the draft for critical flaws,** as a reviewer who did not write it. A flaw is critical if the built plan would break The Why, The Guardrail, or Done means: data lost or duplicated, a gap during a rolling deploy or a write that fails halfway, existing behaviour broken by a change the plan makes, decisions that contradict each other, or a Verify line that passes without the work. Skip nitpicks. Fix flaws in `agent` picks yourself. If a fix changes a user's decision, ask first.
 
 **Then cut the plan short.** The builder knows the stack and reads the code, so reapply "Plan only the technical detail that binds" to the whole draft. Also cut `research` lines, `agent` picks that bind nothing, how-to in tasks, and file paths below the package. Never cut a user's decision. Merge tasks in the same area and update the `## Progress` count.
 
-**List the `agent` picks from stages 2 and 3 at the end** so the user can overturn any.
+**Report the review before any stage 3 question.** Tell the user each flaw and how the plan now handles it, or `no critical flaws` and what you checked, then what the trim cut. A review with no output is a skipped review.
 
-**Commit a plan file last,** on a new branch off the default branch. Propose the name first: `feat/<feature-slug>` for one phase, `integrate/<feature-slug>` for more. Commit only the plan file; never push.
+**List the `agent` picks from stages 2 and 3 after the report** so the user can overturn any.
+
+**Commit a plan file last,** only after the report, on a new branch off the default branch. Propose the name first: `feat/<feature-slug>` for one phase, `integrate/<feature-slug>` for more. Commit only the plan file; never push.
 
 ## Plan format
 
