@@ -11,6 +11,10 @@ Makes a draft ready to copy and paste, and written for its reader.
 ## Rules
 
 1. **Put the draft in a code block.** It copies cleanly, with no blockquote bars or rendered markdown. Put any note to the user outside the block.
-2. **Leave no placeholders in the draft.** Fill in every name, link, date, and number. If a fact is missing, ask the user for it instead of writing `[name]`, `<link>`, or `TBD`.
-3. **Use full sentences.** The reader is not the user, so do not carry over a terse reply style.
-4. **Lead with the answer, then give only the reason the reader needs.** A chat reply is 2-3 sentences in one paragraph unless the user asks for more. Add no offers or next steps the user did not ask for.
+2. **Ask the style before drafting, unless the user already gave it.** Use the question tool. Put the style that fits the channel first, marked "(Recommended)":
+   - **Polished**: full sentences, correct grammar and punctuation. Fits email, tickets, and PR comments.
+   - **Casual**: short and friendly, plain words, contractions. Fits chat with teammates.
+   - **Short form**: fragments, lowercase, and common shorthand like "lgtm" or "will do". Fits quick chat replies.
+3. **Leave no placeholders in the draft.** Fill in every name, link, date, and number. If a fact is missing, ask the user for it instead of writing `[name]`, `<link>`, or `TBD`. Ask in the same batch as the style.
+4. **Write in the chosen style, for the reader.** The reader is not the user, so do not carry over the agent's own reply style.
+5. **Lead with the answer, then give only the reason the reader needs.** A chat reply is 2-3 sentences in one paragraph unless the user asks for more. Add no offers or next steps the user did not ask for.
