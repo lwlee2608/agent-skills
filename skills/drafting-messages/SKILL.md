@@ -15,7 +15,8 @@ Makes a draft ready to copy and paste, and written for its reader.
    - **Polished**: full sentences, correct grammar and punctuation. Fits email, tickets, and PR comments.
    - **Casual**: short and friendly, plain words, contractions. Fits chat with teammates.
    - **Short form**: fragments, lowercase, and common shorthand like "lgtm" or "will do". Fits quick chat replies.
-3. **Leave no placeholders in the draft.** Fill in every name, link, date, and number. If a fact is missing, ask the user for it instead of writing `[name]`, `<link>`, or `TBD`. Ask in the same batch as the style.
-4. **Write in the chosen style, for the reader.** The reader is not the user, so do not carry over the agent's own reply style.
-5. **Lead with the answer, then give only the reason the reader needs.** A chat reply is 2-3 sentences in one paragraph unless the user asks for more. Add no offers or next steps the user did not ask for.
-6. **Show before sending.** Before the agent sends a message (Telegram, Slack, email), show the exact text and destination, and wait for the user to say send. Show it again after any change.
+3. **Look up the recipient in `~/.agents/contacts.md`.** It maps each person to their handle, chat, and project. If the person or chat is not there, ask the user. After the send, offer to add them to the file.
+4. **Leave no placeholders in the draft.** Fill in every name, link, date, and number. If a fact is missing, ask the user for it instead of writing `[name]`, `<link>`, or `TBD`. Ask in the same batch as the style.
+5. **Write in the chosen style, for the reader.** The reader is not the user, so do not carry over the agent's own reply style.
+6. **Lead with the answer, then give only the reason the reader needs.** A chat reply is 2-3 sentences in one paragraph unless the user asks for more. Add no offers or next steps the user did not ask for.
+7. **Show before sending.** Before the agent sends a message (Telegram, Slack, email), show the exact text and destination, and wait for the user to say send. Show it again after any change.
