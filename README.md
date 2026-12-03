@@ -1,7 +1,7 @@
 # agent-skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-23-blue.svg)]()
+[![Skills](https://img.shields.io/badge/Skills-24-blue.svg)]()
 
 Reusable AI agent skills for Claude Code, OpenCode, and other skills-compatible agents.
 
@@ -225,6 +225,15 @@ Improve an existing app's UI/UX without rewriting it.
 - Applies only picked fixes, reusing the design system.
 - Avoids the AI-generated look (cheap, generic, low effort) and aims for premium: no em dashes, no hero title punctuation, no buzzwords, stock gradients, or pills everywhere.
 - Shows before and after.
+
+### afk
+
+Work toward a goal without asking the user, for when the user is away.
+
+- Makes every decision itself and logs each one to `~/.agents/afk/`.
+- Commits each decision separately so the user can revert one choice.
+- Never deletes or modifies a production database; prepares the change and marks it blocked.
+- Reports decisions to revisit and blocked items at the end.
 
 ## Why trust these skills
 
