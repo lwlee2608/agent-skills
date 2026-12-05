@@ -32,3 +32,5 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 8. **With `--merge`, merge only a clean loop.** Merge only if no findings are open and checks pass; otherwise skip it and say why. If the branch has no PR or `merge-pr` is missing, say so and stop without a push. Otherwise push, then merge its PR by reading and following `merge-pr`'s SKILL.md. The Skill tool refuses it because it is user-only; the flag is the user's go-ahead.
 
 9. **Report at the end:** rounds run and why it stopped, fixes (`path:line` — what changed), skipped findings with a reason each, open findings, check results, and the merge result under `--merge`.
+
+10. **Report scope creep after the last round.** List each fix that went beyond the change round 1 reviewed, and any later finding on that code, with its round and what changed. Write "none" if there is none.

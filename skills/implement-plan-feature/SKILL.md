@@ -109,6 +109,8 @@ phase N
 
 **Report each phase in one block, then start the next** without asking, unless the user asked you to pause. Include the PR link, tasks done, findings fixed and skipped, and what you ran.
 
+**Report scope creep in each phase report.** List each fix that went beyond the phase's tasks, and any later finding on that code, with its round and what changed. Write "none" if there is none.
+
 **A locked decision proved wrong stops the build.** Name the decision, what the code showed, and which later phases it invalidates. The user amends the plan; never quietly re-plan around their choice.
 
 **Run the demo once at the end, exactly as the plan says.** After every phase merges, run `## Demo` and report what you saw. `none` skips to the final PR. If you can't run it yourself, hand the user the steps and wait. Never invent a demo or stage one per phase. Add every deferred user-only Verify step to the handoff. If the plan has no `## Demo` (older plans), ask, record the answer in the plan, then run it. A broken demo gets fixed in the phase that owns it, through the same branch, review, and merge cycle. When the fix changes something the user sees, show them the worker's real output and get a yes before any review round. If the user finds a demo result wrong, ask what's wrong first, and include options a locked decision rules out, marked as such.

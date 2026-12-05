@@ -46,3 +46,5 @@ merge ── W stopped
 10. **Merge only when** rule 6's checks pass after the last fix, the rounds ran, no worth-fixing finding is left except rule 9's skips, and CI is green (one blocking wait). Use a merge commit, never squash. Delete the branch only after GitHub reports the PR merged; a chained delete once ran after a hung merge and closed the PR. Then stop the worker and return to an up-to-date `main`.
 
 11. **Report in one block:** PR link, what ran and was skipped, findings fixed and skipped per round, noted issues, and the merge result or why not.
+
+12. **Report scope creep after the last round.** List each fix that went beyond the spec, and any later finding on that code, with its round and what changed. Write "none" if there is none.
