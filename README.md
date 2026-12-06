@@ -71,15 +71,6 @@ Explain technical concepts the way an engineer would at a whiteboard.
 - Pairs the explanation with a small diagram whenever it adds clarity.
 - One concept per response, no preamble or recap.
 
-### explain-outcome
-
-Report a failure, incident, or multi-step result in three parts: what happened, what it means, what's next.
-
-- Facts under "What happened"; guesses under "What it means", marked "likely" or "not confirmed".
-- "What's next" is an action: what the agent will do, or the decision the user must make.
-- Written in Simplified Technical English so a human reads it once and understands.
-- Small results with no decision get one sentence instead.
-
 ### writing-system-prompts
 
 Apply prompt-engineering and prompt-caching best practices when authoring LLM system prompts.
