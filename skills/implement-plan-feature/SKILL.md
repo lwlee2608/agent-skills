@@ -120,6 +120,7 @@ phase N
 ## Common mistakes to watch for
 
 - **Chaining merge and branch delete with `;`.** A hung merge let the delete run and closed the PR.
+- **A PR or issue body in a shared `/tmp` file.** The write hit another session's file of the same name and failed, and `gh` posted that text publicly. Use `/tmp/<owner>/<repo>/<plan-name>/` (`phase-<n>/pr-body.md`, `issue-body.md`, `final-pr-body.md`). Read an old file before overwriting it, and run `gh` only after the write succeeds.
 - **Tests or `git fetch` with no timeout.** A hang blocks the call until the tool gives up. Set the shell tool's timeout parameter; macOS has no `timeout` command.
 - **Complex shell commands in a worktree.** The isolation guard rejects `cd /abs/worktree &&`, `git -C`, a `cd` to a path computed at runtime, chained or piped commands it can't trace, heredocs, and Python that starts other programs. Run one plain command per call from the worktree root; put a multi-step verify flow in a script file, and write scripts with the file tool.
 - **Probing a fresh worktree for dependencies.** It has none of the repo's ignored files. Run the repo's install command first.
