@@ -9,7 +9,7 @@ user-invocable: true
 
 Three failure modes: guessing at decisions that belong to the user, slicing by layer so nothing is visible until the last slice, and splitting work into more slices than it needs. Settle decisions before cutting vertical slices; a task list built around an open decision gets thrown away.
 
-The plan lives in one place, in the format below. A plan file sits at `plans/<feature-slug>.md`, unless the repo keeps design docs elsewhere or the user names a directory. A GitHub issue holds the plan in its body, with the feature name as its title. If a plan for this feature exists, resume it.
+The plan lives in one place, in the format below. A plan file sits at `plans/<feature-slug>.md`, unless the repo keeps design docs elsewhere or the user names a directory. A GitHub issue holds the plan in its body, with the feature name as its title. If a plan for this feature exists, resume it; if it says `### Phase N`, keep "phase" for its units.
 
 ## Stage 1 — Settle every decision
 
