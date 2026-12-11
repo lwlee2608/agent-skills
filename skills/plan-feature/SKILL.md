@@ -1,15 +1,15 @@
 ---
 name: plan-feature
-description: Use when planning a feature that has decisions to settle before building. Settles every open decision with the user, locks the answers into one markdown plan (plan file or GitHub issue), and cuts the work into as few user-verifiable phases as it needs.
+description: Use when planning a feature that has decisions to settle before building. Settles every open decision with the user, locks the answers into one markdown plan (plan file or GitHub issue), and cuts the work into as few user-verifiable slices as it needs.
 argument-hint: "[<feature description> | <path to plan file> | <issue # or URL>]"
 user-invocable: true
 ---
 
 # Plan a Feature
 
-Three failure modes: guessing at decisions that belong to the user, slicing by layer so nothing is visible until the last phase, and splitting work into more phases than it needs. Settle decisions before cutting vertical slices; a task list built around an open decision gets thrown away.
+Three failure modes: guessing at decisions that belong to the user, slicing by layer so nothing is visible until the last slice, and splitting work into more slices than it needs. Settle decisions before cutting vertical slices; a task list built around an open decision gets thrown away.
 
-The plan lives in one place, in the format below. A plan file sits at `plans/<feature-slug>.md`, unless the repo keeps design docs elsewhere or the user names a directory. A GitHub issue holds the plan in its body, with the feature name as its title. If a plan for this feature exists, resume it.
+The plan lives in one place, in the format below. A plan file sits at `plans/<feature-slug>.md`, unless the repo keeps design docs elsewhere or the user names a directory. A GitHub issue holds the plan in its body, with the feature name as its title. If a plan for this feature exists, resume it; if it says `### Phase N`, keep "phase" for its units.
 
 ## Stage 1 — Settle every decision
 
@@ -30,9 +30,9 @@ The plan lives in one place, in the format below. A plan file sits at `plans/<fe
 
 **Ask about what matters.** Rank questions by the Why: ask what bears on it, settle what does not. Tag every pick you make `agent`. Use `AskUserQuestion` with concrete options, your recommendation first, and the real trade-off in each. Batch independent questions, up to four per call; ask a follow-up only after the answer it depends on lands. Ask about decisions ("where do retries belong?"), not work ("add the retry handler").
 
-**Plan only the technical detail that binds.** Keep invariants the reviewer must enforce, security rules, contracts outside the code (webhook URLs, flags flipped at rollout), and expensive-to-reverse choices, stated as properties ("prices per currency, in minor units"), not columns. Leave schema columns, endpoint paths, enum values, env names, and test cases to the builder and reviewer; a guess locked before the code exists binds them. Leave phase branching to the build skill. Restate rules from other docs that bind the build; a fresh builder skips a pointer.
+**Plan only the technical detail that binds.** Keep invariants the reviewer must enforce, security rules, contracts outside the code (webhook URLs, flags flipped at rollout), and expensive-to-reverse choices, stated as properties ("prices per currency, in minor units"), not columns. Leave schema columns, endpoint paths, enum values, env names, and test cases to the builder and reviewer; a guess locked before the code exists binds them. Leave slice branching to the build skill. Restate rules from other docs that bind the build; a fresh builder skips a pointer.
 
-**Settle the demo.** One demo for the whole feature, run after every phase merges. Ask whether the user wants one and what it is: `User runs steps`, `Agent runs walkthrough`, or `End-to-end check`. `none` is valid unless a phase defers its Verify. In the question, name the actor as "user" or "agent", never "you" or "I".
+**Settle the demo.** One demo for the whole feature, run after every slice merges. Ask whether the user wants one and what it is: `User runs steps`, `Agent runs walkthrough`, or `End-to-end check`. `none` is valid unless a slice defers its Verify. In the question, name the actor as "user" or "agent", never "you" or "I".
 
 **Write the plan as you go.** Record answers as they land and mark unanswered ones `_open_`, so an interrupted session can resume. Ask the new questions each answer exposes. Create an issue once the framing lines exist. Edit its body with `gh issue edit --body-file`.
 
@@ -40,44 +40,44 @@ The plan lives in one place, in the format below. A plan file sits at `plans/<fe
 
 **Move to stage 2 only when nothing is open,** no answer is hedged, and the user has seen every `agent` pick.
 
-## Stage 2 — Cut the work into phases
+## Stage 2 — Cut the work into slices
 
-**Slice vertically.** Layer phases (`Backend`, `Frontend`, `Database`, `Tests`, `Setup`) keep the user blind until the end and push integration problems last.
+**Slice vertically.** Layer slices (`Backend`, `Frontend`, `Database`, `Tests`, `Setup`) keep the user blind until the end and push integration problems last.
 
 ```
 Bad — layer slices, nothing usable until the end
-  Phase 1  Backend    [db][api]............  user sees nothing
-  Phase 2  Frontend   ...........[ui][wire]  everything lands at once
+  Slice 1  Backend    [db][api]............  user sees nothing
+  Slice 2  Frontend   ...........[ui][wire]  everything lands at once
 
 Good — feature slices, each one usable
-  Phase 1  Log in            [db][api][ui]   user has an account
-  Phase 2  Generate an image [db][api][ui]   user makes an image
+  Slice 1  Log in            [db][api][ui]   user has an account
+  Slice 2  Generate an image [db][api][ui]   user makes an image
 ```
 
-**Name phases by what the user gains.** "Log in and see an empty library", not "Auth layer".
+**Name slices by what the user gains.** "Log in and see an empty library", not "Auth layer".
 
-**Give every phase a Verify line** that fails without the phase's code: a command, URL, click path, or test. "Checks pass" is not one. State the steps and the observable result; name queries or flags only when nothing visible shows the result. If you cannot write one, it is not a phase.
+**Give every slice a Verify line** that fails without the slice's code: a command, URL, click path, or test. "Checks pass" is not one. State the steps and the observable result; name queries or flags only when nothing visible shows the result. If you cannot write one, it is not a slice.
 
-**Mind slow Verify steps.** The builder runs fast checks after every fix, slow ones (E2E, Playwright, integration tests that boot services or sleep) only for what changed, and all before merge when CI doesn't. A Verify line that runs slow tests filters to the phase's cases by file or name. Keep proof fast where a test can show it; leave cross-repo runs to `## Demo`.
+**Mind slow Verify steps.** The builder runs fast checks after every fix, slow ones (E2E, Playwright, integration tests that boot services or sleep) only for what changed, and all before merge when CI doesn't. A Verify line that runs slow tests filters to the slice's cases by file or name. Keep proof fast where a test can show it; leave cross-repo runs to `## Demo`.
 
 **Verify locally,** with a dev server, test database, or scratch account. The builder must run every Verify line without stopping. With no local proof, add a fixture rather than target production.
 - A step that needs a deployed URL, shared database, or production credential is a rollout step, listed at the end of the plan for the user to run after merge.
 - A step that needs the user's own device or personal account goes in `## Demo`.
 - Never plan a deploy for a Verify line or the demo unless the user explicitly agrees.
 
-**Defer Verify only when a phase has no local surface:** `**Verify:** deferred — <why>`, and the demo must cover it. Never defer work you have not thought through. Two deferrals in a row means the slices are wrong.
+**Defer Verify only when a slice has no local surface:** `**Verify:** deferred — <why>`, and the demo must cover it. Never defer work you have not thought through. Two deferrals in a row means the slices are wrong.
 
-**Size each phase to one build session:** write, verify, and review fixes in one context. That is a limit, not a target: merge phases that fit one session unless the user needs to check something real between them; one phase is fine. Never split just to hit a count. Keep guards and hardening in the phase that adds the behaviour. Each phase builds on what already runs. Cut the slices, then ask the user how many phases they want, with your count first and what each option merges or splits. Ask it before stage 3, never in the same call as a stage 3 question. For a plan in an issue, recommend one phase; if the slices need more, recommend a plan file, and keep the issue if the user prefers it.
+**Size each slice to one build session:** write, verify, and review fixes in one context. That is a limit, not a target: merge slices that fit one session unless the user needs to check something real between them; one slice is fine. Never split just to hit a count. Keep guards and hardening in the slice that adds the behaviour. Each slice builds on what already runs. Cut the slices, then ask the user how many slices they want, with your count first and what each option merges or splits. Ask it before stage 3, never in the same call as a stage 3 question. For a plan in an issue, recommend one slice; if the slices need more, recommend a plan file, and keep the issue if the user prefers it.
 
-**Give every phase a Blocked by line:** phases that must merge first, or `none`. A phase is blocked when it needs their code, shares their files, or the user chose sequential. This graph, not plan order, decides what runs in parallel. If two phases do not block each other, ask whether to run them as `2a`/`2b`.
+**Give every slice a Blocked by line:** slices that must merge first, or `none`. A slice is blocked when it needs their code, shares their files, or the user chose sequential. This graph, not plan order, decides what runs in parallel. If two slices do not block each other, ask whether to run them as `2a`/`2b`.
 
 **Write tasks as unchecked imperatives, one sitting each, naming where the work lands:** `- [ ] Link each generation to its source image (internal/db)`. Say what, not how: `Retry failed uploads`, not `Loop with exponential backoff, max 3`. If the user requires a specific way, record it as a Decision. The builder ticks the boxes.
 
-**Locked decisions stay locked.** If the build proves one wrong, amend Decisions explicitly and name the phases it affects. Never quietly re-plan around the user's choice.
+**Locked decisions stay locked.** If the build proves one wrong, amend Decisions explicitly and name the slices it affects. Never quietly re-plan around the user's choice.
 
 ## Stage 3 — Review and trim
 
-**Start only when the whole draft is saved and the phase count is answered.** Then read the saved plan back, from the file or the issue body, and reopen the code it changes. Do this even when the harness says the file is already in context. Checks made while drafting do not count: the writer sees what it meant, not what it wrote.
+**Start only when the whole draft is saved and the slice count is answered.** Then read the saved plan back, from the file or the issue body, and reopen the code it changes. Do this even when the harness says the file is already in context. Checks made while drafting do not count: the writer sees what it meant, not what it wrote.
 
 **Review the draft for critical flaws,** as a reviewer who did not write it. A flaw is critical if the built plan would break The Why, The Guardrail, or Done means: data lost or duplicated, a gap during a rolling deploy or a write that fails halfway, existing behaviour broken by a change the plan makes, decisions that contradict each other, or a Verify line that passes without the work. Skip nitpicks. Fix flaws in `agent` picks yourself. If a fix changes a user's decision, ask first.
 
@@ -87,7 +87,7 @@ Good — feature slices, each one usable
 
 **List the `agent` picks from stages 2 and 3 after the report** so the user can overturn any.
 
-**Commit a plan file last,** only after the report, on a new branch off the default branch. Propose the name first: `feat/<feature-slug>` for one phase, `integrate/<feature-slug>` for more. Commit only the plan file; never push.
+**Commit a plan file last,** only after the report, on a new branch off the default branch. Propose the name first: `feat/<feature-slug>` for one slice, `integrate/<feature-slug>` for more. Commit only the plan file; never push.
 
 ## Plan format
 
@@ -108,15 +108,15 @@ Good — feature slices, each one usable
 ## Progress
 Active: 1 · 0/11 tasks
 
-### Phase 1 — <what the user gains>
+### Slice 1 — <what the user gains>
 <one line: what they can do now that they could not before>
-**Blocked by:** <phase numbers, or `none`>
+**Blocked by:** <slice numbers, or `none`>
 - [ ] <task>
 - [ ] <task>
 **Verify:** <command, URL, click path, or test — or `deferred — <why>`>
 
 ## Demo
-<how the finished feature gets shown once every phase has merged — or `none`>
+<how the finished feature gets shown once every slice has merged — or `none`>
 ```
 
 Add sections the feature needs, such as constraints, post-merge rollout steps, or what was ruled out. Nothing else.

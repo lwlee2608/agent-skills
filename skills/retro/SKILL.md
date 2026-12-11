@@ -37,27 +37,27 @@ Review a session transcript. Report how well it ran, where the time went, and wh
 
 8. **Grade by share of agent time wasted.** A: none. B: under 10%. C: 10–25%. D: 25–50%. F: over 50%, or the task failed.
 
-9. **Chart the subagents when the session spawned any.** One row per agent, nested under its spawner, with bars on a shared time axis: `█` working, `░` alive but waiting on another agent. Overlapping bars ran in parallel; staggered bars ran in sequence. End each row with agent time, which counts only `█`, so parallel agents can sum past wall time. Then add the task or outcome and any waste tag. Render the chart with a script from the condensed timeline; never place bars by hand. Scale it to about 60 columns. Group `implement-plan-feature` runs by phase. Example, an `implement-plan-feature` orchestrator run at 2 minutes per column:
+9. **Chart the subagents when the session spawned any.** One row per agent, nested under its spawner, with bars on a shared time axis: `█` working, `░` alive but waiting on another agent. Overlapping bars ran in parallel; staggered bars ran in sequence. End each row with agent time, which counts only `█`, so parallel agents can sum past wall time. Then add the task or outcome and any waste tag. Render the chart with a script from the condensed timeline; never place bars by hand. Scale it to about 60 columns. Group `implement-plan-feature` runs by slice (older runs say phase). Example, an `implement-plan-feature` orchestrator run at 2 minutes per column:
 
    ```
                        10:00          10:30          11:00          11:30
    you  orchestrator   █░░░░░░░░░░░░░░█░░░█░░█░░█░█░██░░░░░░░░░░░░░░█░███   16m
-    ├─ phase 1
+    ├─ slice 1
     │   ├─ W1  worker   ██████████████░░░░███░░░██░░                        39m
     │   ├─ R1  review                  ███                                   6m  3 findings
     │   ├─ R2  review                         ██                             5m  1 finding
     │   └─ R3  review                             ██                         4m  clean
-    ├─ phase 2a
+    ├─ slice 2a
     │   ├─ W2  worker                                 ██████░░█░░███░░      19m  waste: e2e 3×, +10m
     │   ├─ R1  review                                       ██               5m  clean
     │   └─ R2  review                                          ██            4m  clean
-    └─ phase 2b
+    └─ slice 2b
         ├─ W3  worker                                 ███████░░░██░░█░░░    21m
         ├─ R1  review                                        ███             6m  2 findings
         └─ R2  review                                             ██         4m  clean
    ```
 
-   Subagents the harness spawned on its own have no phases; list them in spawn order, with the agent type as role. Example at 1 minute per column:
+   Subagents the harness spawned on its own have no slices; list them in spawn order, with the agent type as role. Example at 1 minute per column:
 
    ```
                        14:00          14:15          14:30          14:45
