@@ -154,8 +154,8 @@ Plan a feature with decisions to settle as a single markdown plan, in a file und
 - Asks where the plan lives, recommending an issue for a small feature and a file for a bigger one.
 - Settles every open decision first, asking the user in batches of up to four questions.
 - Reads the codebase to answer what it can, so it never asks what it could look up.
-- Cuts the work into as few phases as it needs, each one a vertical slice you can prove works — never a backend phase followed by a frontend phase.
-- Every phase carries a verify line and unchecked task boxes.
+- Cuts the work into as few slices as it needs, each one a vertical cut you can prove works — never a backend slice followed by a frontend slice.
+- Every slice carries a verify line and unchecked task boxes.
 - Plans only — never implements.
 
 ### build-feature
@@ -169,13 +169,13 @@ Build one feature end to end from a description, without a plan file.
 
 ### implement-plan-feature
 
-Implement a phased plan from a file or GitHub issue one phase at a time, one PR per phase.
+Implement a sliced plan from a file or GitHub issue one slice at a time, one PR per slice.
 
-- Builds only the phase's tasks, ticks its boxes, and proves the phase's verify line before opening the PR.
+- Builds only the slice's tasks, ticks its boxes, and proves the slice's verify line before opening the PR.
 - Reviews each PR twice in a subagent, fixing between rounds so the fixes are reviewed too.
 - Fixes only findings the review rates worth fixing, and says which it skipped.
-- Merges with a merge commit once verification passes and CI is green, then starts the next phase.
-- Demos the whole feature after the last phase, asking the user how they want it shown, then leaves the final merge to `main` to them.
+- Merges with a merge commit once verification passes and CI is green, then starts the next slice.
+- Demos the whole feature after the last slice, asking the user how they want it shown, then leaves the final merge to `main` to them.
 
 ### generate-media
 

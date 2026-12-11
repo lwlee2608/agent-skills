@@ -20,9 +20,9 @@ merge ── W stopped
 
 ## Rules
 
-1. **Check for the old plan flow.** Phased plans moved to `implement-plan-feature`. If the argument is an existing file, or is empty while `plans/` holds a plan, ask if the user meant that. If yes, follow its SKILL.md; if not installed, say so and stop.
+1. **Check for the old plan flow.** Sliced plans moved to `implement-plan-feature`. If the argument is an existing file, or is empty while `plans/` holds a plan, ask if the user meant that. If yes, follow its SKILL.md; if not installed, say so and stop.
 
-2. **Take the spec from the argument, never memory.** Ask before spawning if the spec is missing or leaves open a choice that changes the code. If it needs phases or several design decisions, point to `plan-feature` and stop.
+2. **Take the spec from the argument, never memory.** Ask before spawning if the spec is missing or leaves open a choice that changes the code. If it needs slices or several design decisions, point to `plan-feature` and stop.
 
 3. **Start from a clean, up-to-date `main`.** Stop if dirty: the worker builds in this checkout.
 
