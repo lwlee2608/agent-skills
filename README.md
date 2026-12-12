@@ -1,7 +1,7 @@
 # agent-skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-24-blue.svg)]()
+[![Skills](https://img.shields.io/badge/Skills-25-blue.svg)]()
 
 Reusable AI agent skills for Claude Code, OpenCode, and other skills-compatible agents.
 
@@ -61,6 +61,13 @@ Validate and fix alignment issues in ASCII diagrams written to files (docs, READ
 - Redraws diagrams from scratch with correct padding and border widths.
 - Supports both plain ASCII (`+`, `-`, `|`) and Unicode box-drawing characters.
 - Validates alignment with a quick `awk` one-liner after redrawing.
+
+### writing-markdown-documents
+
+Write markdown files that read well in a terminal and a browser.
+
+- Limits each table line to 120 characters; shortens cells or converts wide tables to lists.
+- Keeps diagrams in code fences with columns checked by a script.
 
 ### whiteboard-explain
 
