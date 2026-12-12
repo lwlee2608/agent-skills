@@ -1,7 +1,7 @@
 # agent-skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-25-blue.svg)]()
+[![Skills](https://img.shields.io/badge/Skills-26-blue.svg)]()
 
 Reusable AI agent skills for Claude Code, OpenCode, and other skills-compatible agents.
 
@@ -101,6 +101,10 @@ Show this session's ID so another agent session can find or message it.
 - Reads `CLAUDE_CODE_SESSION_ID` (Claude Code) or `PI_SESSION_ID` (pi).
 - OpenCode has no session-ID env var, so it takes the newest session for the current directory.
 - Prints harness, session ID, working directory, git branch, PID, transcript path, and resume command.
+
+### msg-cc-session
+
+Send a message to another Claude Code session by session ID, `/rename` name, or "the latest session in <dir>". Uses `SendMessage` from Claude Code and tmux from other harnesses such as pi.
 
 ### retro
 
