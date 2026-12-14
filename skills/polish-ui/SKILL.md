@@ -19,7 +19,7 @@ Improve an existing app's interface without rewriting it. The user picks the foc
      - Aesthetic: color, type, spacing, polish.
    - **Scope**: pages from rule 1. For example, the landing page, one page, or the whole app.
    - **Data**: fake data (default) or a real record the user names, like a production ID. Real data shows what fake data hides, like long names. Read only; keep copies outside the repo.
-   - **Compare**: build a side-by-side compare page per finding (rule 4), and how much of the page each shot shows.
+   - **Compare**: build a compare viewer per finding (rule 4), and how much of the page each shot shows.
      - Full page (default): the whole page, so the user sees the change in context.
      - Section: the page section that holds the change, like the header or a form.
      - Component: a tight crop of the changed element.
