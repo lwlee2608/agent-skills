@@ -27,7 +27,12 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 
 5. **Run the repo's checks after each round's fixes** (`make build` / `make test` / `make lint`, else native commands). Fix breakage before the next review.
 
-6. **Stop when a round has nothing new to fix.** Cap at 7 rounds; round 7 is review-only, even if it finds actionable issues. Do not edit after that review — hand the open findings to the user. If a fixed finding comes back in any round, stop fixing and report the open findings. When the finding is about behavior, add a case table: one row per distinct behavior of the code the fix changes, with an example and its expected result. If the user says to continue, design the next fix against the whole table, not only the case the reviewer reported. When the loop stops, check every checklist item in the linked issue against the code; find it from the target PR or the current branch's PR (`gh pr view --json closingIssuesReferences`), whatever the target; an item not done is an open finding unless a stated reason drops it.
+6. **Stop when there's nothing new to fix, after round 7 (review-only), or on a repeat.**
+
+   - **Repeat:** Same case, conditions, and cause. Cite the earlier round and evidence. For behavior bugs, give a table with an example and expected result per affected behavior. If the user resumes, design the fix for the whole table.
+   - **New case:** A different trigger, input, path, or cause explains the same symptom. Apply rule 4 within the round limit. Verify both cases after the fix.
+
+   At every stop, report open findings. Check each linked issue checklist item against the code. Use the target or current branch's PR (`gh pr view --json closingIssuesReferences`) for any target. Report unmet items unless explicitly dropped with a reason.
 
 7. **Commit each fix unless told otherwise.** `--commit each` (default) — one commit per fixed finding. `--commit end` — one commit after the loop stops. Never push, except under `--merge` (rule 8). On the default branch, branch before the first commit — otherwise `diff` anchors at HEAD and committed fixes drop out of the next review.
 
