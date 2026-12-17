@@ -105,6 +105,8 @@ slice N
 
 **Fix only what's worth fixing.** Fix every worth-fixing finding. Fix a judgment call if it is small and in this slice's scope; otherwise log it in the plan. Leave nits. One finding can name several defects; the fix brief lists each one, and a fix covers them all. Commit fixes separately so the next round sees them. Name what you skipped in one line; a silently dropped finding reads as one that never existed.
 
+**Fix the cause, not the example.** Before the first edit, identify why the defect occurs and what must hold true. Check for other cases in scope that share the cause. Make the smallest fix that covers them all and preserves intended behavior. Verify the reported case and, where applicable, a different case that would expose an incomplete fix.
+
 **Merge only when all four hold:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite after the last commit if CI doesn't run it, the required rounds ran, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
 
 **Report each slice in one block, then start the next** without asking, unless the user asked you to pause. Include the PR link, tasks done, findings fixed and skipped, and what you ran.

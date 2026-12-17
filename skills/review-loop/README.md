@@ -19,6 +19,9 @@ With no target or bare `pr` and no PR yet, it first asks whether to open one.
      anything new to fix? ──no──────────────┐
            │yes                             │
            ▼                                │
+     round 7 or bug returned? ──yes─────────┤
+           │no                              │
+           ▼                                │
  ┌──────────────────────┐                   │
  │ Fix findings         │  every Yes        │
  │                      │  Judgment call    │
@@ -30,10 +33,7 @@ With no target or bare `pr` and no PR yet, it first asks whether to open one.
  │ make build/test/lint │  fix breakage     │
  │ commit each fix      │                   │
  └─────────┬────────────┘                   │
-           ▼                                │
-     round 5, or old bug came back? ─yes─┐  │
-           │no                           │  │
-           └──► next round               ▼  ▼
+           └──▶ next round                  ▼
                                    ┌──────────────┐
                                    │  LOOP STOPS  │
                                    └──────┬───────┘
@@ -75,6 +75,8 @@ Issue checklist               Code after loop       Result
 Clean code reviews alone don't mean the issue is done. The checklist check catches the missing work before the merge.
 
 ## Limits
+
+Round 7 is review-only. If a fixed bug returns in any round, the loop also stops. In both cases, it reports open findings without further edits.
 
 - **Reports undone checklist items, doesn't fix them.** The check runs after the loop stops, so the items go back to you. Missing checklist work is usually real work, not a review fix.
 - **No linked issue, no check.** The issue comes from the branch's PR; no PR or no linked issue means no check.

@@ -31,6 +31,7 @@ merge ── W stopped
 5. **Spawn one worker and keep it for every fix round.** It holds the diff, so message it (e.g. `SendMessage`). No subagent tool? Tell the user to install one. **On Pi,** read `pi.md` beside this file first. Brief the worker with:
    - The spec verbatim and the branch `feat/<slug>` off `main`.
    - Scope: only the spec. Unrelated bugs and refactors go in its report.
+   - For review fixes: **Fix the cause, not the example.** Before the first edit, identify why the defect occurs and what must hold true. Check for other cases in scope that share the cause. Make the smallest fix that covers them all and preserves intended behavior. Verify the reported case and, where applicable, a different case that would expose an incomplete fix.
    - Verify: rule 6. "It compiles" is not proof. If proof needs a deployed host, shared database, or credentials, stop and ask.
    - Open the PR to `main` with the `gh-create-pr` skill; without that skill, an imperative title and `## Summary` only. Without `gh` or a GitHub remote, stop at the pushed branch.
    - Report: PR number, what it ran, what it couldn't prove or run, and unrelated issues noted.

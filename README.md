@@ -138,7 +138,8 @@ Review a local diff, a GitHub PR, or a whole codebase and report findings.
 Review, fix, and re-review until nothing worth fixing is left.
 
 - Runs `review-code` in a fresh subagent every round and fixes what it rates worth fixing.
-- Caps at 5 rounds; commits each fix by default, or once at the end with `--commit end`.
+- Runs up to 7 rounds. Round 7 is review-only.
+- Commits each fix by default, or once at the end with `--commit end`.
 
 ### second-opinion
 
