@@ -29,9 +29,11 @@ Review a session transcript. Report how well it ran, where the time went, and wh
    - subagents for tiny tasks
    - user corrections ("no", "I said", "again")
 
-   Tie each to the skill, instruction file, or habit that should change.
+   **Recommend durable fixes only.** Explain why the problem is likely to recur and the benefit outweighs the cost. Keep one-offs under errors or waste.
 
-   Report only improvements worth the user's effort to make; drop nitpicks and one-off slips. None is fine.
+   List each fix once. Omit empty groups:
+   - **Repo / project specific:** Depends on this project or machine.
+   - **General:** Helps across projects and machines.
 
 7. **Report only; never edit.** The user decides what to change.
 
@@ -88,5 +90,9 @@ Review a session transcript. Report how well it ran, where the time went, and wh
    - <N>× <cause> at <times> — <fix>
 
    Improvements
-   1. <file or skill>: <one-line change> — <evidence>
+   Repo / project specific
+   1. <project file or setup>: <fix> — <timestamp, evidence of recurrence, long-term benefit>
+
+   General
+   1. <global skill, instruction, or habit>: <fix> — <timestamp, recurring pattern, benefit across projects>
    ```
