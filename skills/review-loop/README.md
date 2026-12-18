@@ -16,10 +16,10 @@ With no target or bare `pr` and no PR yet, it first asks whether to open one.
  │  later: diff only)   │
  └─────────┬────────────┘
            ▼
-     anything new to fix? ──no──────────────┐
+     anything left to fix? ──no─────────────┐
            │yes                             │
            ▼                                │
-     round 7 or same failure? ──yes─────────┤
+     round 9? ──yes─────────────────────────┤
            │no                              │
            ▼                                │
  ┌──────────────────────┐                   │
@@ -76,7 +76,7 @@ Clean code reviews alone don't mean the issue is done. The checklist check catch
 
 ## Limits
 
-Round 7 is review-only. Stop on a repeat only if the same case fails under the same conditions for the same reason. If a different trigger, input, path, or cause explains the same symptom, treat it as a new case.
+Round 9 is review-only. If fixes remain, report the blocker and propose a different approach. Never ask for more rounds. If the same case fails under the same conditions for the same reason, change the approach and test all affected cases within the limit. If a different trigger, input, path, or cause explains the same symptom, treat it as a new case.
 
 - **Reports undone checklist items, doesn't fix them.** The check runs after the loop stops, so the items go back to you. Missing checklist work is usually real work, not a review fix.
 - **No linked issue, no check.** The issue comes from the branch's PR; no PR or no linked issue means no check.

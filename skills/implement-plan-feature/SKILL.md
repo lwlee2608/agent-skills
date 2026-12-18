@@ -13,7 +13,7 @@ One slice, one PR, reviewed and fixed in rounds before merge. A feature built in
 ```
 main
  └─ integrate/<plan>                         cut once, before the first slice
-     ├─ <plan>-slice-1 ──PR──▶ integrate     build, verify, review x2-3, fix, merge
+     ├─ <plan>-slice-1 ──PR──▶ integrate     build, verify, review, fix until clean, merge
      ├─ <plan>-slice-2 ──PR──▶ integrate
      ├─ <plan>-slice-N ──PR──▶ integrate
      └──────────────────PR──▶ main           demo, then the user merges
@@ -85,7 +85,7 @@ slice N
   worker W ── spawned once: builds, verifies, opens PR
      │  round 1  reviewer R1 (new) ──report──▶ you ──relay──▶ W fixes, commits
      │  round 2  reviewer R2 (new) ──report──▶ you ──relay──▶ W fixes, commits
-     │  round 3  reviewer R3 (new) ──report──▶ you ──relay──▶ W fixes, commits
+     │  repeat with a fresh reviewer until clean (round 9: review only)
      ▼
   merge ── W retired; slice N+1 gets a new worker
 ```
@@ -101,13 +101,15 @@ slice N
 
 **Review in a new subagent every round,** never reused and never the writer, who is the last to spot what it assumed. Use the repo's review skill if installed, as `review-code` with target `pr <number> --no-sub`: the subagent is already the fresh context, and nesting another adds nothing. Otherwise have the subagent review the diff for correctness, security, resource, and performance defects, rating severity, likelihood, and worth-fixing. Ask for plain prose; an output schema fails the task before the review starts. Block on the runtime's wait, never poll. Relay the report as-is.
 
-**Run two or three rounds** on the same PR, each after the previous fix commits land. Round 2 always runs, even after a clean round 1, because a fresh reviewer catches what the first missed. Round 3 runs only if round 2 produced fixes. Three is the cap: if round 3 leaves a worth-fixing High or Critical finding, stop before merging, since the slice is too big to converge. Report it with what you would do, and ask the user. Otherwise fix, re-verify, merge, and note in the slice report that those last fixes merged unreviewed.
+**Review at least twice per PR.** Run round 2 even if round 1 is clean. After each round that needs fixes, fix, verify, push and start a fresh review automatically. Stop at the first clean round from round 2 onward. Count previous rounds on resume. Round 9 is review-only: if fixes remain, leave the PR open, report the blocker and propose a different approach. Never reset the count to bypass the cap.
+
+**Ask for decisions, not permission to continue assigned work.** A round number or a High or Critical finding is not a decision. If related defects recur, have the worker state the shared cause, what must hold true and which paths need tests before the next fix. Change the approach within scope. Ask only when the user must resolve a conflict, change scope or choose a material trade-off. Give the options and a recommendation, not a request for more rounds. Continue independent slices where possible.
 
 **Fix only what's worth fixing.** Fix every worth-fixing finding. Fix a judgment call if it is small and in this slice's scope; otherwise log it in the plan. Leave nits. One finding can name several defects; the fix brief lists each one, and a fix covers them all. Commit fixes separately so the next round sees them. Name what you skipped in one line; a silently dropped finding reads as one that never existed.
 
 **Fix the cause, not the example.** Before the first edit, identify why the defect occurs and what must hold true. Check for other cases in scope that share the cause. Make the smallest fix that covers them all and preserves intended behavior. Verify the reported case and, where applicable, a different case that would expose an incomplete fix.
 
-**Merge only when all four hold:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite after the last commit if CI doesn't run it, the required rounds ran, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
+**Merge only when all checks pass:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite after the last commit if CI doesn't run it, a clean review covers the latest fixes after at least two rounds, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
 
 **Report each slice in one block, then start the next** without asking, unless the user asked you to pause. Include the PR link, tasks done, findings fixed and skipped, and what you ran.
 

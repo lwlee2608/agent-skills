@@ -27,9 +27,11 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 
 5. **Run the repo's checks after each round's fixes** (`make build` / `make test` / `make lint`, else native commands). Fix breakage before the next review.
 
-6. **Stop when there's nothing new to fix, after round 7 (review-only), or on a repeat.**
+6. **Stop when there's nothing new to fix or after round 9 (review-only).** Count previous rounds on resume. If fixes remain at the cap, report the blocker and propose a different approach. Do not merge or ask for more rounds.
 
-   - **Repeat:** Same case, conditions, and cause. Cite the earlier round and evidence. For behavior bugs, give a table with an example and expected result per affected behavior. If the user resumes, design the fix for the whole table.
+   **Ask for decisions, not permission to continue assigned work.** Fix in-scope defects automatically. Ask only if the user must resolve a conflict, change scope or choose a material trade-off. Give options and a recommendation.
+
+   - **Repeat:** Same case, conditions, and cause. Cite the earlier round and evidence. For behavior bugs, give a table with an example and expected result per affected behavior. Change the approach, fix the whole table under rule 4 and verify it before the next review. Do not retry the same fix.
    - **New case:** A different trigger, input, path, or cause explains the same symptom. Apply rule 4 within the round limit. Verify both cases after the fix.
 
    At every stop, report open findings. Check each linked issue checklist item against the code. Use the target or current branch's PR (`gh pr view --json closingIssuesReferences`) for any target. Report unmet items unless explicitly dropped with a reason.
