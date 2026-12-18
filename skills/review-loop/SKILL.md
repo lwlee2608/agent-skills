@@ -25,6 +25,8 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 
    **Fix the cause, not the example.** Before the first edit, identify why the defect occurs and what must hold true. Check for other cases in scope that share the cause. Make the smallest fix that covers them all and preserves intended behavior. Verify the reported case and, where applicable, a different case that would expose an incomplete fix.
 
+   If a defect can cause physical harm, financial loss, unauthorized access or irreversible data loss, list the failure cases and expected result for each before the first fix. Verify each case after the fix.
+
 5. **Run the repo's checks after each round's fixes** (`make build` / `make test` / `make lint`, else native commands). Fix breakage before the next review.
 
 6. **Stop when there's nothing new to fix or after round 9 (review-only).** Count previous rounds on resume. If fixes remain at the cap, report the blocker and propose a different approach. Do not merge or ask for more rounds.
