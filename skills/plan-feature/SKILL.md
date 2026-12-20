@@ -32,7 +32,7 @@ The plan lives in one place, in the format below. A plan file sits at `plans/<fe
 
 **Plan only the technical detail that binds.** Keep invariants the reviewer must enforce, security rules, contracts outside the code (webhook URLs, flags flipped at rollout), and expensive-to-reverse choices, stated as properties ("prices per currency, in minor units"), not columns. Leave schema columns, endpoint paths, enum values, env names, and test cases to the builder and reviewer; a guess locked before the code exists binds them. Leave slice branching to the build skill. Restate rules from other docs that bind the build; a fresh builder skips a pointer.
 
-**Settle the demo.** Plan one demo for the whole feature after final verification passes. Ask whether the user wants one and what it is: `User runs steps`, `Agent runs walkthrough`, or `End-to-end check`. `none` skips only the demo, not final verification. If a slice defers its Verify, the demo is mandatory. In the question, name the actor as "user" or "agent", never "you" or "I".
+**Settle one demo after final verification.** Offer `User runs steps`, `Agent runs walkthrough`, `End-to-end check`, or `none` unless a slice defers Verify. Use "user" and "agent", not "you" or "I". `none` skips only the demo.
 
 **Write the plan as you go.** Record answers as they land and mark unanswered ones `_open_`, so an interrupted session can resume. Ask the new questions each answer exposes. Create an issue once the framing lines exist. Edit its body with `gh issue edit --body-file`.
 
@@ -58,7 +58,7 @@ Good — feature slices, each one usable
 
 **Give every slice a Verify line** that fails without the slice's code: a command, URL, click path, or test. "Checks pass" is not one. State the steps and the observable result; name queries or flags only when nothing visible shows the result. If you cannot write one, it is not a slice.
 
-**Keep each Verify line focused.** Prefer a fast check. If proof needs slow tests, select the slice's cases by file or name. Require the full slow suite for a slice only if focused tests miss a specific regression risk. Name the slice and the risk in `## Decisions`.
+**Prefer fast proof.** Filter slow tests by file or name. Require the full slow suite per slice only for a regression risk focused tests miss. Name the slice and risk in `## Decisions`.
 
 **Verify locally,** with a dev server, test database, or scratch account. The builder must run every Verify line without stopping. With no local proof, add a fixture rather than target production.
 - A step that needs a deployed URL, shared database, or production credential is a rollout step, listed at the end of the plan for the user to run after merge.
@@ -116,7 +116,7 @@ Active: 1 · 0/11 tasks
 **Verify:** <command, URL, click path, or test — or `deferred — <why>`>
 
 ## Demo
-<how to show the whole feature after final verification passes — or `none`>
+<show the whole feature after final verification, or `none`>
 ```
 
 Add sections the feature needs, such as constraints, post-merge rollout steps, or what was ruled out. Nothing else.
