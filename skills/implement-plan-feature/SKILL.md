@@ -16,7 +16,8 @@ main
      ├─ <plan>-slice-1 ──PR──▶ integrate     build, verify, review, fix until clean, merge
      ├─ <plan>-slice-2 ──PR──▶ integrate
      ├─ <plan>-slice-N ──PR──▶ integrate
-     └──────────────────PR──▶ main           demo, then the user merges
+     ├─ full slow suite, then demo
+     └──────────────────PR──▶ main           user merges
 
 one slice: feat/<plan> ──PR──▶ main          no integrate branch
 ```
@@ -49,6 +50,7 @@ main
      │   └─ [~] slice 2b <title>   building
      ├─ wave 3
      │   └─ [ ] slice 3  <title>   blocked by 2a, 2b
+     ├─ [ ] full slow suite
      ├─ [ ] demo
      └─ [ ] final PR ──▶ main      user merges
 ```
@@ -78,7 +80,7 @@ one context, grows each slice
 
 **No subagent tool?** Stop and tell the user to install one. Never build your own spawner. **On Pi,** read `pi.md` beside this file before asking how to build.
 
-**Workers build; you orchestrate.** A slice's code and verification stay with its worker: it cuts the slice branch, builds, verifies, opens the PR, and applies review fixes. You own the integration branch, reviews, merges, reports, and the demo. Brief the worker with the plan's path or issue, its slice, this skill's rules on scope, verifying, PRs, fixes, and locked decisions, and its common mistakes. Keep the same worker for every review round by messaging it (e.g. `SendMessage`); it already holds the diff. Relay each report that needs fixes with a `FIX` brief. After the final clean review, send `VERIFY` if needed. A reviewer's idle notice after its report needs no reply either. An idle notice with no report means the reviewer stalled, whatever it says it's waiting on. Tell it to finish now, and don't report the round as running. In solo mode, you are the worker.
+**Workers build; you orchestrate.** A slice's code and verification stay with its worker: it cuts the slice branch, builds, verifies, opens the PR, and applies review fixes. You own the integration branch, reviews, merges, reports, final verification and the demo. Brief the worker with the plan's path or issue, its slice, this skill's rules on scope, verifying, PRs, fixes, and locked decisions, and its common mistakes. Keep the same worker for every review round by messaging it (e.g. `SendMessage`); it already holds the diff. Relay each report that needs fixes with a `FIX` brief. Skip `VERIFY` by default. A reviewer's idle notice after its report needs no reply. An idle notice with no report means the reviewer stalled, whatever it says it's waiting on. Tell it to finish now, and don't report the round as running. In solo mode, you are the worker.
 
 ```
 slice N
@@ -86,12 +88,12 @@ slice N
      │  round 1  reviewer R1 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
      │  round 2  reviewer R2 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
      │  repeat with a fresh reviewer until clean (round 9: review only)
-     │  clean from round 2 onward ──▶ W runs VERIFY unless CI covers the full suite
+     │  clean from round 2 onward ──▶ skip VERIFY unless an exception applies
      ▼
   merge ── W retired; slice N+1 gets a new worker
 ```
 
-**Verify locally before the PR.** Run the repo's checks plus proof the slice does what it promised. Proof is the plan's Verify line; failing that, a test that fails without this slice's code, or a run against a local fixture or dev server. "It compiles" is not proof.
+**Verify locally before the PR.** Run the scoped checks below plus proof the slice does what it promised. Proof is the plan's Verify line; failing that, a test that fails without this slice's code, or a run against a local fixture or dev server. "It compiles" is not proof.
 - Use something disposable. If proof needs a deployed host, shared database, or admin login, stop and ask, naming what it would change. Never open a credential file to make it runnable.
 - For a `deferred` Verify line (older plans say `**Demo:**`), run the checks, say the proof is deferred to the demo, and move on. Don't invent one.
 - For a step that needs the user's own device or personal account, with no scratch account possible, run the rest, defer that step to the demo without asking, and name it in the slice report.
@@ -100,7 +102,7 @@ slice N
 
 - `BUILD` — Before the PR, run fast checks, the slice's proof and only the slow cases that cover the slice. Include new cases.
 - `FIX` — After each fix commit, run fast checks and only the slow cases that cover the change. Never request the full slow suite in a fix brief. Push and report the commit and checks.
-- `VERIFY <sha>` — After a clean review in round 2 or later, run the full slow suite once on the reviewed PR head. Skip this task if CI runs the full suite on that commit. Confirm the SHA first. Report results without edits or commits. If a failure requires a change, send a separate `FIX` and resume review within the round limit.
+- `VERIFY <sha>` — Skip the full slow suite per slice unless the plan requires it or a specific regression risk cannot be covered by focused tests. State the plan requirement or risk in the brief. After a clean review in round 2 or later, confirm the reviewed SHA and run the suite only if CI does not cover that commit. Report results without edits or commits. If a failure requires a change, send a separate `FIX` and resume review within the round limit.
 
 In a monorepo, scope fast checks to the changed package. Run repo-wide fast checks before the PR and after cross-package changes. Slow checks include E2E, Playwright and integration tests that boot services or sleep. Reviewers never run slow checks or start background work. If proof is missing, ask the reviewer to inspect the risk, not to run the check.
 
@@ -118,7 +120,7 @@ In a monorepo, scope fast checks to the changed package. Run repo-wide fast chec
 
 If two rounds expose the same cause, stop patching individual examples. Before the next edit, list what must hold true, the affected paths, failure cases and expected results. Fix the shared cause within scope and test each case. For risks of physical harm, financial loss, unauthorized access or irreversible data loss, do this before the first fix.
 
-**Merge only when all checks pass:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite passes on the reviewed PR head (CI or `VERIFY`), a clean review covers the latest fixes after at least two rounds, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
+**Merge a slice only when its required checks pass:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, any required slice-level full suite passes on the reviewed head, a clean review covers the latest fixes after at least two rounds, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
 
 **Report each slice in one block, then start the next** without asking, unless the user asked you to pause. Include the PR link, tasks done, findings fixed and skipped, and what you ran.
 
@@ -126,7 +128,9 @@ If two rounds expose the same cause, stop patching individual examples. Before t
 
 **A locked decision proved wrong stops the build.** Name the decision, what the code showed, and which later slices it invalidates. The user amends the plan; never quietly re-plan around their choice.
 
-**Run the demo once at the end, exactly as the plan says.** After every slice merges, run `## Demo` and report what you saw. `none` skips to the final PR. If you can't run it yourself, hand the user the steps and wait. Never invent a demo or stage one per slice. Add every deferred user-only Verify step to the handoff. If the plan has no `## Demo` (older plans), ask, record the answer in the plan, then run it. A broken demo gets fixed in the slice that owns it, through the same branch, review, and merge cycle. When the fix changes something the user sees, show them the worker's real output and get a yes before any review round. If the user finds a demo result wrong, ask what's wrong first, and include options a locked decision rules out, marked as such.
+**Run the full slow suite once before the demo.** After all slices merge, verify the integration head. For a one-slice plan, verify the reviewed feature head instead. This step is mandatory even if `## Demo` is `none`. Reuse a full pass on that exact SHA, including CI. Otherwise run the suite yourself. Record the SHA and result. On failure, stop before the demo or final PR. Route code fixes through the responsible slice’s review cycle, then verify the new head.
+
+**Run the demo once at the end, exactly as the plan says.** After final verification passes, run `## Demo` and report what you saw. `none` skips to the final PR. If you can't run it yourself, hand the user the steps and wait. Never invent a demo or stage one per slice. Add every deferred user-only Verify step to the handoff. If the plan has no `## Demo` (older plans), ask, record the answer in the plan, then run it. A broken demo gets fixed in the slice that owns it, through the same branch, review, and merge cycle. When the fix changes something the user sees, show them the worker's real output and get a yes before any review round. If the user finds a demo result wrong, ask what's wrong first, and include options a locked decision rules out, marked as such.
 
 **Open the final PR from the integration branch to `main` with the `gh-create-pr` skill.** Put the feature summary in Summary; the slice PRs, the demo and its result, any deferred Verify steps still unrun, and commands the user can run in Reviewer notes; and any post-merge steps from the plan in Deploy notes. Without that skill, put all of it under `## Summary`. If `main` moved, merge it in and re-run the checks. Then stop; the user merges that PR.
 

@@ -10,7 +10,7 @@ Maps implement-plan-feature's spawn, wait, continue, resume, and retire steps to
 {"action":"wait","runIds":["<run-id>"]}
 {"action":"reply","questionId":"<question-id>","message":"<answer>"}
 {"action":"message","workerId":"<worker-id>","mode":"task","label":"Slice <n> round <r>","message":"FIX: <full report + fix brief; scoped checks only>"}
-{"action":"message","workerId":"<worker-id>","mode":"task","label":"Slice <n> verify","message":"VERIFY <sha>: Run the full slow suite on this reviewed commit. Report only; no edits or commits."}
+{"action":"message","workerId":"<worker-id>","mode":"task","label":"Slice <n> verify","message":"VERIFY <sha>: <plan requirement or specific risk that scoped tests miss>. Run the full slow suite on this reviewed commit. Report only; no edits or commits."}
 {"action":"recover","workerId":"<worker-id>"}
 {"action":"stop","workerId":"<worker-id>"}
 ```
@@ -31,7 +31,9 @@ jq -rs '[.[] | select(.type=="message" and .message.role=="assistant")] | last |
 
 Empty output or an error blocks the review cycle — never relay the capped text instead.
 
-**Send `FIX` and `VERIFY` to the original worker** as separate `message` tasks. Wait for the worker to be idle first, then wait on each new run ID. A working worker accepts only `mode: "steer"`. A clean first round goes straight to review 2. After a clean round from round 2 onward, send `VERIFY` unless CI runs the full slow suite on that SHA. Never merge on a failed or stale result.
+**Send `FIX` and `VERIFY` to the original worker** as separate `message` tasks. Wait for the worker to be idle first, then wait on each new run ID. A working worker accepts only `mode: "steer"`. A clean first round goes straight to review 2. From round 2 onward, a clean review normally needs no worker message. Send `VERIFY` only for a stated plan requirement or regression risk that scoped tests miss, and only if CI does not cover the reviewed SHA. Never merge on a failed or stale result.
+
+**Final verification belongs to the parent.** Check the full slow suite on the final head before the demo as `SKILL.md` requires. Do not restart a retired slice worker for this step.
 
 **Resume only in the original parent session.** `status` lists its saved workers. A closed one: `recover` reopens it idle and replays nothing, so follow with a `message` task carrying the context it needs; old question IDs stay cancelled. Refused recovery is a blocker — report it; never remove locks, swap models, or adopt another parent's worker. A different parent session: brief a fresh worker, as SKILL.md says.
 
