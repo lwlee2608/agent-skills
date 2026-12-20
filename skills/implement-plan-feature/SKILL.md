@@ -78,14 +78,15 @@ one context, grows each slice
 
 **No subagent tool?** Stop and tell the user to install one. Never build your own spawner. **On Pi,** read `pi.md` beside this file before asking how to build.
 
-**Workers build; you orchestrate.** A slice's code and verification stay with its worker: it cuts the slice branch, builds, verifies, opens the PR, and applies review fixes. You own the integration branch, reviews, merges, reports, and the demo. Brief the worker with the plan's path or issue, its slice, this skill's rules on scope, verifying, PRs, fixes, and locked decisions, and its common mistakes. Keep the same worker for every review round by messaging it (e.g. `SendMessage`); it already holds the diff. Relay each review report that has findings; a clean round needs no message. A reviewer's idle notice after its report needs no reply either. An idle notice with no report means the reviewer stalled, whatever it says it's waiting on. Tell it to finish now, and don't report the round as running. In solo mode, you are the worker.
+**Workers build; you orchestrate.** A slice's code and verification stay with its worker: it cuts the slice branch, builds, verifies, opens the PR, and applies review fixes. You own the integration branch, reviews, merges, reports, and the demo. Brief the worker with the plan's path or issue, its slice, this skill's rules on scope, verifying, PRs, fixes, and locked decisions, and its common mistakes. Keep the same worker for every review round by messaging it (e.g. `SendMessage`); it already holds the diff. Relay each report that needs fixes with a `FIX` brief. After the final clean review, send `VERIFY` if needed. A reviewer's idle notice after its report needs no reply either. An idle notice with no report means the reviewer stalled, whatever it says it's waiting on. Tell it to finish now, and don't report the round as running. In solo mode, you are the worker.
 
 ```
 slice N
-  worker W ── spawned once: builds, verifies, opens PR
-     │  round 1  reviewer R1 (new) ──report──▶ you ──relay──▶ W fixes, commits
-     │  round 2  reviewer R2 (new) ──report──▶ you ──relay──▶ W fixes, commits
+  worker W ── spawned once: BUILD, verify the slice, open PR
+     │  round 1  reviewer R1 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
+     │  round 2  reviewer R2 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
      │  repeat with a fresh reviewer until clean (round 9: review only)
+     │  clean from round 2 onward ──▶ W runs VERIFY unless CI covers the full suite
      ▼
   merge ── W retired; slice N+1 gets a new worker
 ```
@@ -95,7 +96,13 @@ slice N
 - For a `deferred` Verify line (older plans say `**Demo:**`), run the checks, say the proof is deferred to the demo, and move on. Don't invent one.
 - For a step that needs the user's own device or personal account, with no scratch account possible, run the rest, defer that step to the demo without asking, and name it in the slice report.
 
-**Mind slow verification.** Fast checks run after the build and every fix commit. In a monorepo, scope them to the changed package, and run repo-wide checks once before the PR and again after any change that reaches other packages. Slow ones (E2E, Playwright, integration tests that boot services or sleep) run only the cases covering what changed, new ones included: the slice's before the PR, each fix's after it. Before merge, run the full slow suite once if CI doesn't. The plan's rules win. Reviewers don't run slow checks. Nor do they start background work: a reviewer's turn ends with its report. When a worker couldn't prove something, brief the reviewer to read for that risk, not to run it.
+**Start each worker brief with the task type.** Use the same steps in solo mode. The plan's explicit check requirements take priority.
+
+- `BUILD` — Before the PR, run fast checks, the slice's proof and only the slow cases that cover the slice. Include new cases.
+- `FIX` — After each fix commit, run fast checks and only the slow cases that cover the change. Never request the full slow suite in a fix brief. Push and report the commit and checks.
+- `VERIFY <sha>` — After a clean review in round 2 or later, run the full slow suite once on the reviewed PR head. Skip this task if CI runs the full suite on that commit. Confirm the SHA first. Report results without edits or commits. If a failure requires a change, send a separate `FIX` and resume review within the round limit.
+
+In a monorepo, scope fast checks to the changed package. Run repo-wide fast checks before the PR and after cross-package changes. Slow checks include E2E, Playwright and integration tests that boot services or sleep. Reviewers never run slow checks or start background work. If proof is missing, ask the reviewer to inspect the risk, not to run the check.
 
 **Open the PR against the integration branch, never `main`.** Title it `Slice <n>: <imperative title>`. The body is a `## Summary` of what the user gains, bullets in proportion to the change, and the plan file path or issue reference. No test plan, checklist, or co-author line. A one-slice plan's PR is its final PR: it targets `main`, takes the plan's feature name as its title with no slice prefix, and its body follows the `gh-create-pr` skill, with the plan file path or issue reference. Without that skill, use the slice body. Without `gh` or a GitHub remote, stop at the pushed branch and say so; don't fake a review cycle.
 
@@ -103,15 +110,15 @@ slice N
 
 **Review at least twice per PR.** Run round 2 even if round 1 is clean. After each round that needs fixes, fix, verify, push and start a fresh review automatically. Stop at the first clean round from round 2 onward. Count previous rounds on resume. Round 9 is review-only: if fixes remain, leave the PR open, report the blocker and propose a different approach. Never reset the count to bypass the cap.
 
-**Ask for decisions, not permission to continue assigned work.** A round number or a High or Critical finding is not a decision. If related defects recur, have the worker state the shared cause, what must hold true and which paths need tests before the next fix. Change the approach within scope. Ask only when the user must resolve a conflict, change scope or choose a material trade-off. Give the options and a recommendation, not a request for more rounds. Continue independent slices where possible.
+**Ask for decisions, not permission to continue assigned work.** A round number or a High or Critical finding is not a decision. Ask only when the user must resolve a conflict, change scope or choose a material trade-off. Give the options and a recommendation, not a request for more rounds. Continue independent slices where possible.
 
 **Fix only what's worth fixing.** Fix every worth-fixing finding. Fix a judgment call if it is small and in this slice's scope; otherwise log it in the plan. Leave nits. One finding can name several defects; the fix brief lists each one, and a fix covers them all. Commit fixes separately so the next round sees them. Name what you skipped in one line; a silently dropped finding reads as one that never existed.
 
 **Fix the cause, not the example.** Before the first edit, identify why the defect occurs and what must hold true. Check for other cases in scope that share the cause. Make the smallest fix that covers them all and preserves intended behavior. Verify the reported case and, where applicable, a different case that would expose an incomplete fix.
 
-If a defect can cause physical harm, financial loss, unauthorized access or irreversible data loss, list the failure cases and expected result for each before the first fix. Verify each case after the fix.
+If two rounds expose the same cause, stop patching individual examples. Before the next edit, list what must hold true, the affected paths, failure cases and expected results. Fix the shared cause within scope and test each case. For risks of physical harm, financial loss, unauthorized access or irreversible data loss, do this before the first fix.
 
-**Merge only when all checks pass:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite after the last commit if CI doesn't run it, a clean review covers the latest fixes after at least two rounds, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
+**Merge only when all checks pass:** fast checks pass after the last fix commit, slow cases after the last fix that changed what they cover, the full slow suite passes on the reviewed PR head (CI or `VERIFY`), a clean review covers the latest fixes after at least two rounds, no worth-fixing finding is left, and CI is green. Wait on CI with one blocking call, not a poll loop. If the PR is behind the integration branch, merge it in and re-verify first. Use a merge commit, never squash; the per-slice history is the record. Once GitHub reports the PR merged, delete the slice branch and return to an up-to-date integration branch.
 
 **Report each slice in one block, then start the next** without asking, unless the user asked you to pause. Include the PR link, tasks done, findings fixed and skipped, and what you ran.
 
