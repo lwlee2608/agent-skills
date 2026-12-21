@@ -89,7 +89,7 @@ slice N
   worker W ── spawned once: BUILD, verify the slice, open PR
      │  round 1  reviewer R1 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
      │  round 2  reviewer R2 (new) ──report──▶ you ──relay──▶ W runs FIX if needed
-     │  repeat with a fresh reviewer until clean (round 9: review only)
+     │  repeat with a fresh reviewer until clean (round 7: review only)
      │  clean from round 2 onward ──▶ skip VERIFY unless an exception applies
      ▼
   merge ── W retired; slice N+1 gets a new worker
@@ -99,7 +99,7 @@ slice N
 
 - `BUILD` — Build, prove the slice locally, run checks, then open the PR.
 - `FIX` — Send the same worker the full report and fix brief. Run checks after each fix commit. Push and report commits and results. Never include the full slow suite.
-- `VERIFY <sha>` — Only after a clean round 2 or later, if the plan requires the full slow suite or focused tests miss a specific regression risk. State why. If CI covers that SHA, use its result instead. Otherwise confirm the reviewed SHA, run the suite and report without edits. For code changes, send a separate `FIX` and resume review within the cap.
+- `VERIFY <sha>` — Only after a clean round 2 or later, if the plan requires the full slow suite or focused tests miss a specific regression risk. State why. If CI covers that SHA, use its result instead. Otherwise confirm the reviewed SHA, run the suite and report without edits. If code must change and another review round remains, send a separate `FIX` and resume review. If code must change after round 7, leave the PR open and report the blocker.
 
 **BUILD and FIX checks:** Run fast checks. For slow tests (E2E, Playwright, tests that start services or sleep), run only cases that cover the change, including new ones. In monorepos, run fast checks repo-wide before the PR and after cross-package changes, otherwise in the changed package.
 
@@ -114,7 +114,7 @@ slice N
 
 **Use a fresh reviewer each round, never the writer.** Request plain prose, no schema. Use `review-code pr <number> --no-sub` if available. Otherwise rate correctness, security, resource and performance defects by severity, likelihood and worth fixing. Reviewers inspect unproven risks but never run slow checks or start background work. Block on wait, never poll. Ignore idle notices after a report. Idle without a report means stalled: tell the reviewer to finish now.
 
-**Review at least twice.** Relay reports verbatim. After each `FIX`, review again automatically. Stop at the first clean round from round 2 onward. Count prior rounds on resume. Round 9 is review-only: if fixes remain, leave the PR open, report the blocker and propose another approach.
+**Review at least twice.** Relay reports verbatim. After each `FIX`, review again automatically. Stop at the first clean round from round 2 onward. Count prior rounds on resume. Round 7 is review-only: if fixes remain, leave the PR open, report the blocker and propose another approach.
 
 **Ask only about conflicts, scope changes or material trade-offs.** Give options and a recommendation. Neither severity nor round count requires permission. Continue independent slices.
 

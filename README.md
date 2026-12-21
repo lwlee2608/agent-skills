@@ -138,7 +138,7 @@ Review a local diff, a GitHub PR, or a whole codebase and report findings.
 Review, fix, and re-review until nothing worth fixing is left.
 
 - Runs `review-code` in a fresh subagent every round and fixes what it rates worth fixing.
-- Runs up to 9 rounds. Round 9 is review-only.
+- Runs up to 7 rounds. Round 7 is review-only.
 - Commits each fix by default, or once at the end with `--commit end`.
 
 ### second-opinion
@@ -184,7 +184,7 @@ Build one feature end to end from a description, without a plan file.
 Implement a sliced plan from a file or GitHub issue one slice at a time, one PR per slice.
 
 - Builds only the slice's tasks, ticks its boxes, and proves the slice's verify line before opening the PR.
-- Reviews each PR at least twice, then until clean. Round 9 is review-only. Asks for decisions, not for more rounds.
+- Reviews each PR at least twice, then until clean. Round 7 is review-only. Asks for decisions, not for more rounds.
 - Fixes only findings the review rates worth fixing, and says which it skipped.
 - Merges with a merge commit once verification passes and CI is green, then starts the next slice.
 - Demos the whole feature after the last slice, asking the user how they want it shown, then leaves the final merge to `main` to them.
