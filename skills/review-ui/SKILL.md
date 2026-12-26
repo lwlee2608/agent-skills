@@ -11,7 +11,7 @@ Find what looks wrong before the user does. A UI can pass every functional check
 
 ## Rules
 
-1. **Review rendered pixels, not code.** Run the app and take screenshots. Use any browser automation tool you have (Claude in Chrome, Playwright, browser-use). If it cannot run, say so and stop. Reading CSS does not show how parts look together.
+1. **Review rendered pixels, not code.** Run the app and take screenshots. Use any browser automation tool you have (Claude in Chrome, Playwright, browser-use). If the app cannot run, say so and stop. Reading CSS does not show how parts look together.
 
 2. **Capture every state.** Default, hover, keyboard focus, open, selected, disabled or locked, loading, error, and long text, where they exist. Include the state the user sees right after opening it. Take each at desktop and phone width, with enough surroundings to show the neighbours. Zoom in on small controls.
 
