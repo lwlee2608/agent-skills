@@ -41,7 +41,7 @@ Improve an existing app's interface without rewriting it. The user picks the foc
    - Em dashes in copy. Use a period, comma, or colon.
    - Punctuation at the end of a hero title.
    - Buzzwords like "unlock", "elevate", "seamless", "supercharge".
-   - Purple-blue gradients, glassmorphism, and glowing blobs.
+   - Glassmorphism and glowing blobs.
    - Emoji as icons or bullets.
    - Pills everywhere: badges, tags, and buttons all rounded-full.
    - Every section as a centered grid of icon, title, and blurb cards.

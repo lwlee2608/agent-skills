@@ -226,7 +226,7 @@ Improve an existing app's UI/UX without rewriting it.
 - Screenshots the running app at desktop and mobile widths.
 - Per finding, renders each option as a real change side by side, then asks, its pick first.
 - Applies only picked fixes, reusing the design system.
-- Avoids the AI-generated look (cheap, generic, low effort) and aims for premium: no em dashes, no hero title punctuation, no buzzwords, stock gradients, or pills everywhere.
+- Avoids the AI-generated look (cheap, generic, low effort) and aims for premium: no em dashes, no hero title punctuation, no buzzwords, no pills everywhere.
 - Shows before and after.
 
 ### review-ui
