@@ -229,6 +229,15 @@ Improve an existing app's UI/UX without rewriting it.
 - Avoids the AI-generated look (cheap, generic, low effort) and aims for premium: no em dashes, no hero title punctuation, no buzzwords, stock gradients, or pills everywhere.
 - Shows before and after.
 
+### review-ui
+
+Critique the look of a screen or component and report flaws, worst first.
+
+- Compares each control with its neighbours: size, alignment, spacing, weight, and consistency.
+- Captures every state, including hover, focus, and phone width.
+- Uses a fresh subagent when the agent built the UI itself; `--no-sub` reviews inline.
+- Reports only — never edits code.
+
 ### afk
 
 Work toward a goal without asking the user, for when the user is away.
