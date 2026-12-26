@@ -7,7 +7,7 @@ argument-hint: "[page|component] [--no-sub]"
 
 # Review UI
 
-Find what looks wrong before the user does. A UI can pass every functional check and still look bad, so judge the look on its own.
+Find what looks wrong before the user does. A UI can pass every functional check and still look bad, so judge the look on its own. Be picky: judge it as a senior product designer would before launch.
 
 ## Rules
 
