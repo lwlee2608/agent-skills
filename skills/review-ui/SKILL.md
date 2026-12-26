@@ -24,13 +24,23 @@ Find what looks wrong before the user does. A UI can pass every functional check
 
    The nearest neighbours set the scale, not a control elsewhere on the page.
 
-4. **Use a fresh reviewer for your own work.** If you built the UI in this session, give a subagent the screenshots, the measurements, and one line on what the screen is for. Leave out your design reasons, because they excuse flaws. Skip this with `--no-sub`, or if there are no subagents, and say that you reviewed your own work.
+4. **Flag the vibe-coded look.** A low-effort, AI-generated UI looks generic and unprofessional, even when every part is aligned. Report each sign as a flaw, with a specific fix:
+   - Purple-blue gradients, glassmorphism, glowing blobs, and heavy shadows.
+   - Emoji as icons, or icons from mixed sets.
+   - Pills everywhere, or a card around every item.
+   - Every section as a centred grid of icon, title, and blurb.
+   - Everything at the same size and weight, so nothing leads the eye.
+   - Filler copy: buzzwords like "seamless" and "elevate", em dashes, and subtitles that repeat the title.
 
-5. **Look for at least 5 flaws before you call it clean.** This stops an early "looks good". Rate each one honestly, and mark small ones as nits. If fewer are real, say what you compared. Never invent a flaw to reach 5.
+   The fix must fit this product: its design system, one accent colour, real content, and a clear hierarchy. Never swap one generic style for another. If the sign comes from the design system itself, say so and let the user decide.
 
-6. **Report flaws only.** No praise and no list of passed checks. Do not edit code unless the user asks after the report.
+5. **Use a fresh reviewer for your own work.** If you built the UI in this session, give a subagent the screenshots, the measurements, and one line on what the screen is for. Leave out your design reasons, because they excuse flaws. Skip this with `--no-sub`, or if there are no subagents, and say that you reviewed your own work.
 
-7. **Name what you could not see.** For example, the operating system draws an open native dropdown outside the page, so browser screenshots miss it.
+6. **Look for at least 5 flaws before you call it clean.** This stops an early "looks good". Rate each one honestly, and mark small ones as nits. If fewer are real, say what you compared. Never invent a flaw to reach 5.
+
+7. **Report flaws only.** No praise and no list of passed checks. Do not edit code unless the user asks after the report.
+
+8. **Name what you could not see.** For example, the operating system draws an open native dropdown outside the page, so browser screenshots miss it.
 
 ## Report format
 

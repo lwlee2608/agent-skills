@@ -235,6 +235,7 @@ Critique the look of a screen or component and report flaws, worst first.
 
 - Compares each control with its neighbours: size, alignment, spacing, weight, and consistency.
 - Captures every state, including hover, focus, and phone width.
+- Flags the vibe-coded look: generic, low-effort, AI-generated design.
 - Uses a fresh subagent when the agent built the UI itself; `--no-sub` reviews inline.
 - Reports only — never edits code.
 
