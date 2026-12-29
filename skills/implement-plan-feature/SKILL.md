@@ -122,7 +122,7 @@ slice N
 
 **Fix the cause.** Before editing, identify the cause, invariant and related cases in scope. Make the smallest fix that covers them without changing intended behavior. Test the reported case and, where possible, a different case that catches a partial fix.
 
-If two rounds expose the same cause, list the invariant, affected paths, failure cases and expected results before the next edit. Test each case. For physical harm, financial loss, unauthorized access or irreversible data loss, do this before the first fix.
+If two rounds expose the same cause, even through different triggers, stop patching cases. Name the missing data, rule or owner that makes the defects possible, and fix that. If the fix needs a schema or scope change, pause the slice and ask the user. Otherwise list the invariant, affected paths, failure cases and expected results before the next edit. Test each case. For physical harm, financial loss, unauthorized access or irreversible data loss, do this before the first fix.
 
 **Merge only a clean, reviewed head** with no worth-fixing findings, all required checks passed and CI green. If behind, merge in the integration branch and recheck first. Wait for CI in one blocking call. Use a merge commit, never squash. Once GitHub confirms the merge, retire the worker, delete the slice branch and update your integration checkout.
 
