@@ -129,6 +129,7 @@ Remove comment noise from code at two levels.
 Review a local diff, a GitHub PR, or a whole codebase and report findings.
 
 - Target is passed as an argument: `diff` (default), `pr <number>`, `<base>...<head>`, `all`, or a path.
+- For a diff or PR, reads the PR description first, then reports missing claimed behavior and unrelated changes.
 - Each finding gets a severity, a likelihood, a worth-fixing verdict, and a high-level fix.
 - Reports only — never edits code.
 - Runs in a subagent by default; `--no-sub` reviews inline; `-2o` adds a second opinion.
