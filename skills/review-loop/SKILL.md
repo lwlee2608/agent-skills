@@ -33,8 +33,7 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 
    **Ask for decisions, not permission to continue assigned work.** Fix in-scope defects automatically. Ask only if the user must resolve a conflict, change scope or choose a material trade-off. Give options and a recommendation.
 
-   - **Repeat:** Same case, conditions, and cause. Cite the earlier round and evidence. For behavior bugs, give a table with an example and expected result per affected behavior. If another review round remains, change the approach, fix the whole table under rule 4 and verify it before the next review. Do not retry the same fix.
-   - **New case:** A different trigger, input, path, or cause explains the same symptom. Apply rule 4 within the round limit. Verify both cases after the fix.
+   - **Same cause again:** If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases. Name the missing data, rule or owner behind them and fix that once. Stop and ask the user if the cause returns, or if the fix needs an unplanned schema change or goes beyond the PR, issue or plan.
 
    At every stop, report open findings. Check each linked issue checklist item against the code. Use the target or current branch's PR (`gh pr view --json closingIssuesReferences`) for any target. Report unmet items unless explicitly dropped with a reason.
 
