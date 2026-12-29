@@ -33,7 +33,7 @@ If the target is empty or bare `pr` and the branch has no PR, ask whether to pus
 
    **Ask for decisions, not permission to continue assigned work.** Fix in-scope defects automatically. Ask only if the user must resolve a conflict, change scope or choose a material trade-off. Give options and a recommendation.
 
-   - **Same cause again:** If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases. Name the missing data, rule or owner behind them and fix that. If the fix goes beyond the PR, issue or plan, stop and ask the user.
+   - **Same cause again:** If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases. Name the missing data, rule or owner behind them and fix that once. Stop and ask the user if the cause returns, or if the fix needs an unplanned schema change or goes beyond the PR, issue or plan.
 
    At every stop, report open findings. Check each linked issue checklist item against the code. Use the target or current branch's PR (`gh pr view --json closingIssuesReferences`) for any target. Report unmet items unless explicitly dropped with a reason.
 

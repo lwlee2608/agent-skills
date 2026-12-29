@@ -122,7 +122,7 @@ slice N
 
 **Fix the cause.** Before editing, identify the cause, invariant and related cases in scope. Make the smallest fix that covers them without changing intended behavior. Test the reported case and, where possible, a different case that catches a partial fix.
 
-If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases. Name the missing data, rule or owner behind them and fix that. If the fix goes beyond the plan, pause the slice and ask the user.
+If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases. Name the missing data, rule or owner behind them and fix that once. Pause the slice and ask the user if the cause returns, or if the fix needs an unplanned schema change or goes beyond the plan.
 
 For physical harm, financial loss, unauthorized access or irreversible data loss, list the failure cases and expected results before the first fix, and test each one.
 

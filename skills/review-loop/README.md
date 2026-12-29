@@ -22,8 +22,8 @@ With no target or bare `pr` and no PR yet, it first asks whether to open one.
      round 7? ──yes─────────────────────────┤
            │no                              │
            ▼                                │
-     same cause again, and                  │
-     fix beyond the PR? ──yes, ask user─────┤
+     same cause after a redesign,           │
+     or fix beyond the PR? ──yes, ask user──┤
            │no                              │
            ▼                                │
  ┌──────────────────────┐                   │
@@ -80,7 +80,7 @@ Clean code reviews alone don't mean the issue is done. The checklist check catch
 
 ## Limits
 
-Round 7 is review-only. If fixes remain, report the blocker and propose a different approach. Never ask for more rounds. If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases and fix the gap behind them. If that fix goes beyond the PR, issue or plan, stop and ask the user.
+Round 7 is review-only. If fixes remain, report the blocker and propose a different approach. Never ask for more rounds. If a finding shares its cause with one fixed in an earlier round, even with a different trigger, stop patching cases and fix the gap behind them once. Stop and ask the user if the cause returns, or if the fix needs an unplanned schema change or goes beyond the PR, issue or plan.
 
 - **Reports undone checklist items, doesn't fix them.** The check runs after the loop stops, so the items go back to you. Missing checklist work is usually real work, not a review fix.
 - **No linked issue, no check.** The issue comes from the branch's PR; no PR or no linked issue means no check.
