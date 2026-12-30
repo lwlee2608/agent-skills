@@ -13,7 +13,7 @@ The plan lives in one place, in the format below. A plan file sits at `plans/<fe
 
 ## Stage 1 — Settle every decision
 
-**Ask the intent first.** Ask the end goal or trigger behind the request, with your best guesses as options. Never infer the Why; a plausible guess is still a guess. If the goal points to a smaller or different fix, say so once, then follow.
+**Ask the intent first.** Ask the end goal or trigger behind the request, as a multi-select with your best guesses as options. Never infer the Why; a plausible guess is still a guess. If the goal points to a smaller or different fix, say so once, then follow.
 
 **Ask how deep to interview, next.** Record it as the first Decision. It governs every question in both stages, except intent, plan location, framing gaps, and deploys, which are always asked.
 - **Key decisions only** (recommended): ask what is expensive to reverse, usually scope, data model, public API, or what the user sees; settle the rest as `agent`.
